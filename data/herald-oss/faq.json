@@ -34,7 +34,7 @@
             "production",
             "version"
           ],
-          "answer_html": "<p>Try Herald on your own service before you trust it in production. There are no customer references yet. The tests and benchmarks are in the repo, so you can run them yourself.</p><p>The current version is 0.14.2. That's still before 1.0, so an update can change the API.</p>"
+          "answer_html": "<p>Try Herald on your own service before you trust it in production. There are no customer references yet. The tests and benchmarks are in the repo, so you can run them yourself.</p><p>The current version is 0.15.0. That's still before 1.0, so an update can change the API.</p>"
         },
         {
           "id": "aot-trim-publish",
@@ -73,7 +73,7 @@
             "mel",
             "microsoft-extensions-logging"
           ],
-          "answer_html": "<p>Your calls stay the same. Add the <code>MMP.Herald.Serilog.AspNetCore</code> package and plug Herald in at startup:</p><pre><code>using MMP.Herald.Quick;\n\nvar herald = QuickLogBuilder.Create()\n    .WithMinimumLevel(\"information\")\n    .WithConsoleSink()\n    .BuildAndCommit();\n\nbuilder.Logging.ClearProviders();\nbuilder.Logging.AddHerald(herald);</code></pre><p>Herald writes out waiting lines when the host stops. Sinks that send over the network can still lose the last group. The answer about where your logs can go has the details.</p>",
+          "answer_html": "<p>Your calls stay the same. Add the <code>MMP.Herald.Serilog.AspNetCore</code> package and plug Herald in at startup:</p><pre><code>using MMP.Herald.Quick;\n\nvar herald = QuickLogBuilder.Create()\n    .WithMinimumLevel(\"information\")\n    .WithConsoleSink()\n    .BuildAndCommit();\n\nbuilder.Logging.ClearProviders();\nbuilder.Logging.AddHerald(herald);</code></pre><p>Herald writes out waiting lines when the host stops. Use Herald.OSS 0.15.0 or later, because older versions could lose the last lines of a network sink.</p>",
           "see_also": [
             {
               "label": "Where can my logs go?",
@@ -129,7 +129,7 @@
             "destinations",
             "otlp"
           ],
-          "answer_html": "<p>Console and file output are built in. Everything else is a separate free package named <code>MMP.Herald.Sinks.&lt;Name&gt;</code>. There are over 80 on NuGet at version 0.2.2, including:</p><ul><li><strong>Log servers:</strong> Seq, Loki, Graylog, Elasticsearch, OpenSearch, Splunk</li><li><strong>Hosted services:</strong> Datadog, New Relic, Honeycomb, Better Stack, Sentry</li><li><strong>Clouds:</strong> AWS CloudWatch, Azure, Google Cloud Logging</li><li><strong>Databases and queues:</strong> PostgreSQL, SQLite, MongoDB, Kafka, RabbitMQ</li><li><strong>Chat:</strong> Slack, Discord, Microsoft Teams, Telegram</li><li><strong>General:</strong> OTLP, HTTP, TCP, UDP</li></ul><p>One thing to know: the HTTP sink sends lines in groups. In our test with 0.14.2, we lost the last group when we closed the logger and exited right away. Keep the program running for a few seconds after you close the logger, or write to a file as well.</p>"
+          "answer_html": "<p>Console and file output are built in. Everything else is a separate free package named <code>MMP.Herald.Sinks.&lt;Name&gt;</code>. There are over 80 on NuGet at version 0.2.2, including:</p><ul><li><strong>Log servers:</strong> Seq, Loki, Graylog, Elasticsearch, OpenSearch, Splunk</li><li><strong>Hosted services:</strong> Datadog, New Relic, Honeycomb, Better Stack, Sentry</li><li><strong>Clouds:</strong> AWS CloudWatch, Azure, Google Cloud Logging</li><li><strong>Databases and queues:</strong> PostgreSQL, SQLite, MongoDB, Kafka, RabbitMQ</li><li><strong>Chat:</strong> Slack, Discord, Microsoft Teams, Telegram</li><li><strong>General:</strong> OTLP, HTTP, TCP, UDP</li></ul><p>The HTTP sink sends lines in groups, and closing the logger waits until the last group is sent. Use Herald.OSS 0.15.0 or later: older versions could lose that group. If the server never answers, the wait ends after about 10 seconds.</p>"
         }
       ]
     },
